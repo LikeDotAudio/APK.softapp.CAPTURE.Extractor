@@ -7,7 +7,7 @@
   "stage": "10",
   "kind": "web",
   "class": "execution",
-  "app": "APK:Softapps/SCANALYZER_SUITE/Scanalyzer.Like.audio/Web_Front/dist/index.html?solo=1#/extractor",
+  "app": "APK:Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/dist/index.html?solo=1#/extractor",
   "arraysIn": [
     "region_crop_bounds",
     "source_audio_buffer"
