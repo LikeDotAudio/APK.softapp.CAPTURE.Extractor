@@ -12,4 +12,4 @@ Is `CAPTURE.Extractor` deployed? Written by `.apk.scripts/smoke.py` from the mod
 
 Re-run: `python3 .apk.scripts/smoke.py PODS/POD.THIN/Softapps/CAPTURE/CAPTURE.Extractor`
 
-<!-- smoke:sig 17966ac9ebe2 since 2026-10-30 12:51 EDT -->
+<!-- smoke:sig 97b7db354fdf since 2026-10-30 12:51 EDT -->
