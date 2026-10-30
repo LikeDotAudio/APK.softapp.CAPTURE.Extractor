@@ -38,6 +38,9 @@ These last three keys are descriptive only: no code in the repository reads `arr
 2. **One bundle, one door per job.** The Extractor is not a second build: it is Scanalyzer's bundle entered through its own deep link `?solo=1#/extractor`, the doctrine's Law 4 (`Web_Front/src/soloWindow.ts`).
 3. **One cutting engine.** Web and desktop cut with the same Rust crate, so there is no TypeScript/Rust mirror to drift (`CAPTURE.Extractor-Engine/src/lib.rs` header, `Web_Front/src/extractorEngine.ts` header).
 
+## 📚 Documentation
+The wiki — principles, architecture, delivery — starts at [Documentation/README.md](Documentation/README.md).
+
 <!-- wiki:smoke -->
 **Smoke test** — ✅ PASS 1/1 since 2026-10-30 12:51 EDT — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
 <!-- /wiki:smoke -->
