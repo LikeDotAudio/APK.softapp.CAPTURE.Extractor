@@ -13,6 +13,8 @@ Edit `PODS/POD.THIN/OS/Scanalyzer Extractor/display.json` — the one source —
 
 **Remote repository**: `https://github.com/LikeDotAudio/APK.softapp.CAPTURE.Extractor.git` — a submodule of the monorepo.
 
+**Check:** `./check.sh` fails if no OS display names this folder as its `launcher` any more.
+
 <!-- wiki:smoke -->
 **Smoke test** — ✅ PASS 1/1 since 2026-10-30 12:51 EDT — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
 <!-- /wiki:smoke -->
