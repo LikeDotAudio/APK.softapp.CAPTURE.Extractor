@@ -9,7 +9,7 @@ Until 2026-10-30 this folder carried its own `display.json`, a copy of the OS di
 
 ## Change it
 
-Edit `PODS/POD.THIN/OS/Scanalyzer Extractor/display.json` — the one source — then regenerate the Launch Pad snapshot (`python3 PODS/POD.THIN/WEB.Frontend-Assets/.apk.scripts/build_os_manifests.py`). Moving this folder means changing that display's `launcher`.
+Edit `PODS/POD.THIN/OS/Scanalyzer Extractor/display.json` — the one source — then regenerate the Launch Pad snapshot (`python3 PODS/POD.THIN/WEB.OsApi/SRC/build_os_manifests.py`). Moving this folder means changing that display's `launcher`.
 
 **Remote repository**: `https://github.com/LikeDotAudio/APK.softapp.CAPTURE.Extractor.git` — a submodule of the monorepo.
 
