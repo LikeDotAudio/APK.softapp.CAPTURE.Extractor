@@ -1,46 +1,21 @@
-# Extractor (`CAPTURE.Extractor`)
+# ✂️ Extractor (`CAPTURE.Extractor`)
 
-> ✂️ **Extractor** — a launcher entry. This folder holds only `display.json`; the Extractor itself is a tab of Scanalyzer.Like.audio.
+> **Type**: Softapp launcher place — this README and its wiki, no manifest and no code.
+> **The window**: OS display `Scanalyzer_Extractor` — [`PODS/POD.THIN/OS/Scanalyzer Extractor/display.json`](../../../OS/Scanalyzer%20Extractor/display.json)
 
----
+The Launch Pad shows a **Extractor** tile in this folder. The tile is **generated from the OS display**, not described here: `PODS/POD.THIN/OS/Scanalyzer Extractor/display.json` says `"launcher": "APK:Softapps/CAPTURE/CAPTURE.Extractor"`, and the walker (`launcher_mirrors()` / `walk_project()` in `PODS/POD.THIN/WEB.OsApi/SRC/server.py`) takes that display's name, icon, description, group and stage as this folder's manifest, with `"route": "#/scanalyzer-extractor"`. Opening the tile opens the OS window (`OS/Window Manager/launch-app`), which frames the page `APK:Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/dist/index.html?solo=1#/extractor`.
 
-## 🧩 Architectural Role
-* **Family**: CAPTURE (Scanalyzer)
-* **Category**: Softapp launcher manifest (`kind: web`)
-* **Pipeline Stage**: Scanalyzer `4 · Produce`, stage `10` (from `display.json`)
-* **Web Portal Entry**: `APK:Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/dist/index.html?solo=1#/extractor`
-* **Remote Repository**: https://github.com/LikeDotAudio/APK.softapp.CAPTURE.Extractor
+Until 2026-10-30 this folder carried its own `display.json`, a copy of the OS display with the same id and topic; the two drifted, so the copy went (LOOSE-softapps-12-softapp-folders). It and the README that described it are at commit `da41b84`.
 
----
+## Change it
 
-## 📌 What opens
+Edit `PODS/POD.THIN/OS/Scanalyzer Extractor/display.json` — the one source — then regenerate the Launch Pad snapshot (`python3 PODS/POD.THIN/WEB.Frontend-Assets/.apk.scripts/build_os_manifests.py`). Moving this folder means changing that display's `launcher`.
 
-The `app` URL opens Scanalyzer's built front end on its `extractor` tab (`Web_Front/src/App.tsx`, `TAB_IDS`); `?solo=1` is Scanalyzer's single-tab window mode (`Web_Front/src/soloWindow.ts`).
-
-What the tab does, in the Scanalyzer code:
-- **UI**: `Web_Front/src/components/ExtractorTab/` — detects regions in a loaded sample, lets you adjust the cuts, and downloads each region as a `.wav`, plus `<name>.regions.json` / `<name>.regions.csv`.
-- **Cutting DSP**: the Rust crate `CAPTURE.Extractor-Engine` (`APK:Softapps/CAPTURE/CAPTURE.Extractor-Engine`), compiled to WebAssembly as `Web_Front/wasm_extractor` and run in a Web Worker (`Web_Front/src/extractorWorker.ts`, `extractorEngine.ts`); the Tauri desktop build links the same crate natively (`Web_Front/src-tauri/Cargo.toml`).
-
----
-
-## ⚙️ Manifest metadata (`display.json`)
-
-- **Description**: EXECUTION: DEVICE UNDER TEST — audio region extraction tool. Cuts transients, loops, or user-selected regions from sample files and writes them out.
-- **Topic**: `APK.audio/Gui/Display/Scanalyzer_Extractor`
-- **`arraysIn`** `region_crop_bounds`, `source_audio_buffer`; **`dataOut`** `extracted_sample_files`; **`dataChannels`** `APK.audio/Gui/Display/Scanalyzer_Extractor`, `apkos/scanalyzer/handoff`.
-
-These last three keys are descriptive only: no code in the repository reads `arraysIn`, `dataOut` or `dataChannels`, and nothing publishes or subscribes `apkos/scanalyzer/handoff`.
-
----
-
-## 🧭 Philosophy
-1. **A folder declares itself; it does not duplicate the app.** Adding the Extractor to the launcher grid is this one `display.json` — no copy of the UI lives here (`display.json` `app`).
-2. **One bundle, one door per job.** The Extractor is not a second build: it is Scanalyzer's bundle entered through its own deep link `?solo=1#/extractor`, the doctrine's Law 4 (`Web_Front/src/soloWindow.ts`).
-3. **One cutting engine.** Web and desktop cut with the same Rust crate, so there is no TypeScript/Rust mirror to drift (`CAPTURE.Extractor-Engine/src/lib.rs` header, `Web_Front/src/extractorEngine.ts` header).
-
-## 📚 Documentation
-The wiki — principles, architecture, delivery — starts at [Documentation/README.md](Documentation/README.md).
+**Remote repository**: `https://github.com/LikeDotAudio/APK.softapp.CAPTURE.Extractor.git` — a submodule of the monorepo.
 
 <!-- wiki:smoke -->
 **Smoke test** — ✅ PASS 1/1 since 2026-10-30 12:51 EDT — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
 <!-- /wiki:smoke -->
+
+## 📚 Wiki
+Principles, architecture and delivery: [Documentation/README.md](Documentation/README.md).

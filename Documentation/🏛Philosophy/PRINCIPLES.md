@@ -1,13 +1,5 @@
 # Principles — CAPTURE.Extractor
 
-A launcher manifest; the Extractor is a tab of Scanalyzer (`SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/`). Ecosystem rules live in the APK.audio root's `Documentation/🏛Philosophy/` (Soft Apps laws in `Soft Apps/`).
-
-| Principle | Kept by |
-|---|---|
-| **A folder declares itself; it does not duplicate the app.** Putting the Extractor on the launcher grid is this one `display.json`; no UI copy lives here. | `display.json` (`app`) |
-| **One bundle, one door per job (Law 4).** The Extractor is Scanalyzer's bundle entered by deep link `?solo=1#/extractor`, not a second build. | `Web_Front/src/App.tsx:33` (`TAB_IDS`), `Web_Front/src/soloWindow.ts` |
-| **One cutting engine.** Web (WASM in a worker) and desktop (Tauri) cut with the same Rust crate, `CAPTURE.Extractor-Engine`. | `Web_Front/wasm_extractor/Cargo.toml`, `Web_Front/src-tauri/Cargo.toml`, `Web_Front/src/extractorEngine.ts` |
-
-## Where it falls short
-- `arraysIn`, `dataOut` and `dataChannels` in `display.json` are descriptive only: no code reads them, and nothing publishes or subscribes `apkos/scanalyzer/handoff` or the declared topic `APK.audio/Gui/Display/Scanalyzer_Extractor`.
-- The `app` URL needs Scanalyzer's `Web_Front/dist/`, which is a build (gitignored): on a node it exists only if it was built before the image was.
+1. **One source per window.** The OS display `PODS/POD.THIN/OS/Scanalyzer Extractor/display.json` is the only description of `Scanalyzer_Extractor`; this folder holds no copy of it (LOOSE-softapps-12-softapp-folders). A copy with the same id and topic drifted from the original twice over (names, stages, descriptions), so it was removed rather than kept in step.
+2. **The tile stays where people look.** The folder is kept, and the OS display names it with `"launcher"`, so the Softapps tree still has the tile — `launcher_mirrors()` in `PODS/POD.THIN/WEB.OsApi/SRC/server.py`.
+3. **A pointer points by route.** The generated tile carries `"route": "#/scanalyzer-extractor"`, the address-bar spelling of the display id (`OS/core/route/route.js`, `OS.routeSlug`), and the Launch Pad opens that window rather than a page of its own (`OS/Window Manager/launch-app/launch-app.js`).
