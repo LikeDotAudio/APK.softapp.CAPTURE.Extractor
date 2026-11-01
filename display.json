@@ -1,0 +1,12 @@
+{
+  "id": "SCANALIZER_Extractor_Extractor",
+  "name": "Extractor (opens Scanalyzer)",
+  "icon": "✂️",
+  "group": "Ingest & Capture",
+  "subGroup": "Capture Tools",
+  "stage": "10",
+  "class": "execution",
+  "route": "#/scanalyzer-extractor",
+  "description": "A launcher entry for the OS Scanalyzer window: cut regions out of a sample and write them as their own files.",
+  "autostart": false
+}
