@@ -11,5 +11,11 @@ Nothing is built here. The tile reaches people in two ways, both from the OS dis
 ## Delivered from the 2026-10-30 audit
 - **The reverse dependency is checked** — `./check.sh` passes only when exactly one `PODS/POD.THIN/OS/*/display.json` names `"launcher": "APK:Softapps/CAPTURE/CAPTURE.Extractor"`, so moving this folder fails loudly instead of silently dropping the tile (exit 2 in a standalone clone, where there is no OS tree). Verified: PASS against `Scanalyzer Extractor/display.json`. This folder is the Launch Pad place of the OS window *Scanalyzer Extractor* (a screen of SCANALYZER.Like.audio).
 
+## Delivered 2026-11-12
+
+From this repository's own commits (the commit message is the record):
+
+- wiki: lanes, README and smoke result refreshed (wiki.py + smoke.py) (`edfe9ec`)
+
 ## Releases
 - **Released `2.0.0`, tag `v2.0.0`** (2026-11-01, ROAD-3452, the owner's V2) — no SDK pin; every manifest says 2.0.0; GitHub release `v2.0.0`.
