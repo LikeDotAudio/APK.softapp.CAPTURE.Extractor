@@ -8,5 +8,6 @@ How to use it and how it is built.
 | Page | What |
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture — CAPTURE.Extractor |
+| [INTERFACES.md](INTERFACES.md) | APK.softapp.CAPTURE.Extractor — interfaces and deployment |
 | [SMOKE.md](SMOKE.md) | Smoke test — CAPTURE.Extractor |
 <!-- /wiki:index -->
