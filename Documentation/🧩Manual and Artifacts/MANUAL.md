@@ -23,9 +23,9 @@ The Extractor tile opens the Scanalyzer Extractor screen. There you cut regions 
 7. Select **Save regions** to keep the regions on the record.
 
 ## The screen
-![Extractor screen before a file is loaded](../%F0%9F%93%B8Shots/extractor.png)
+![Extractor screen before you load a file](../%F0%9F%93%B8Shots/extractor.png)
 
-*The Extractor screen, from the built Scanalyzer web app, before a file is loaded.*
+*The Extractor screen, from the built Scanalyzer web app, before you load a file.*
 
 ## Troubleshooting
 | Problem | Cause | Action |
