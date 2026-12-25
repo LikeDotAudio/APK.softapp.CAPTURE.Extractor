@@ -1,5 +1,11 @@
 # Principles — CAPTURE.Extractor
 
-1. **One source per window.** The OS display `PODS/POD.THIN/OS/Scanalyzer Extractor/display.json` is the only description of `Scanalyzer_Extractor`; this folder holds no copy of it (LOOSE-softapps-12-softapp-folders). A copy with the same id and topic drifted from the original twice over (names, stages, descriptions), so it was removed rather than kept in step.
-2. **The tile stays where people look.** The folder is kept, and the OS display names it with `"launcher"`, so the Softapps tree still has the tile — `launcher_mirrors()` in `PODS/POD.THIN/WEB.OsApi/SRC/server.py`.
-3. **A pointer points by route.** The generated tile carries `"route": "#/scanalyzer-extractor"`, the address-bar spelling of the display id (`OS/core/route/route.js`, `OS.routeSlug`), and the Launch Pad opens that window rather than a page of its own (`OS/Window Manager/launch-app/launch-app.js`).
+← [Wiki home](../README.md)
+
+1. **One source per window.** The OS display describes the Extractor window. This folder does not copy it.
+2. **The tile stays where people look.** The folder is kept, and it has its own small `display.json` with a route.
+3. **A pointer points by route.** `#/scanalyzer-extractor` is the address form of the display id (`OS.routeSlug`, `PODS/POD.THIN/OS/core/route/route.js:79`).
+4. **A silent loss is made loud.** `check.sh` counts the displays that name this folder.
+
+## Where it falls short
+Two OS displays name this folder, so `check.sh` fails.
